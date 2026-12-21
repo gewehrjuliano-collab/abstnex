@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conheça o Abstnex</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#214b2b,#071e14 85%);color:white;text-align:center;font:16px/1.3 Arial,sans-serif}
+main{height:100vh;height:100dvh;max-width:860px;margin:auto;padding:clamp(10px,2vh,24px) 4%;padding-bottom:max(16px,env(safe-area-inset-bottom));display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(8px,1.7vh,18px)}
+header{align-self:center}
+b{font-size:12px;letter-spacing:4px;color:#bceac6}
+h1{margin:6px auto 0;font-size:clamp(22px,min(6vw,4.6vh),40px);letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+span{color:#ffda52}
+p{margin:8px auto 0;text-wrap:balance;color:#def1df;font-size:clamp(14px,2vh,18px)}
+.player{container-type:size;display:grid;place-items:center;grid-template:100% / 100%}
+video{display:block;width:100%;height:100%!important;max-width:100cqh;max-height:100cqw;object-fit:contain;background:black;border-radius:15px;box-shadow:0 12px 40px #0004}
+video::cue{font-size:clamp(12px,2vh,16px);color:white;background:rgba(0,0,0,.82);font-weight:600}
+.legenda{font:500 clamp(13px,1.85vh,16px)/1.3 Arial,sans-serif;height:2.6em;width:min(100%,540px);justify-self:center;display:grid;align-items:center;text-wrap:balance;color:white}
+@media(max-width:350px){.legenda{height:3.9em}}
+section[hidden]{display:block;visibility:hidden}
+a{display:inline-block;width:min(100%,430px);background:#58ed89;color:#102c18;font-weight:700;text-decoration:none;padding:16px 6px;border-radius:40px;font-size:clamp(14px,4vw,18px);box-shadow:0 5px 22px #48db7826}
+a:hover{background:#85ffa8}
+small{display:block;margin:8px auto 0;color:#bed8c7;font-size:13px;text-wrap:balance}
+@media(max-height:700px){p,b{display:none}h1{margin:0}a{padding:13px 4px}}
+@media(orientation:landscape) and (max-height:550px){
+main{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr auto;align-items:center;padding:10px 3%}
+.player{grid-area:1/1/3/2;align-self:stretch}
+.legenda{grid-area:3/1/4/3}header{align-self:end}main>div:last-child{align-self:start}
+h1{font-size:clamp(17px,3.5vw,26px)}a{font-size:14px}small{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+section:not([hidden]){animation:entrada .45s ease-out}
+@keyframes entrada{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body><main>
+<header><b>ABSTNEX</b>
+<h1>Quantas vezes você já prometeu que aquele seria o seu <span>último cigarro?</span></h1>
+<p>Talvez esteja na hora de dar o primeiro passo para escrever uma nova história.</p>
+</header><div class="player"><video controls playsinline preload="metadata" width="1080" height="1080" style="height:auto" aria-label="Apresentação sobre tabagismo" src="vsl.mp4#t=0.1"><track kind="captions" label="Português (Brasil)" srclang="pt-BR" src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4xNTAgLS0+IDAwOjAwOjAyLjY1MApPbMOhLCBldSB2b3UgY29udGFyIHVtYSBoaXN0w7NyaWEgcHJhCnZvY8OqcyBob2plLgoKMDA6MDA6MDIuNjUwIC0tPiAwMDowMDowNS4zMjAKQ29tZWNlaSBhIGZ1bWFyIHF1YW5kbyBldSB0aW5oYSAxNwphbm9zLgoKMDA6MDA6MDUuMzIwIC0tPiAwMDowMDowOS4zNTAKRSBjb21lY2VpIGEgZnVtYXIgc2VtIHNhYmVyIG9zCnByb2JsZW1hcyBxdWUgbyBjaWdhcnJvIHByb3ZvY2F2YSwKCjAwOjAwOjA5LjM1MCAtLT4gMDA6MDA6MTIuODgwCnBvcnF1ZSBuYXF1ZWxhIMOpcG9jYSBhIGluZMO6c3RyaWEKY29udHJvbGF2YSBjb21wbGV0YW1lbnRlCgowMDowMDoxMi44ODAgLS0+IDAwOjAwOjE2LjI1MApvcyBtZWlvcyBkZSBjb211bmljYcOnw6NvIGRlIG1hc3NhCmF0cmF2w6lzIGRhIHB1YmxpY2lkYWRlLgoKMDA6MDA6MTYuMjUwIC0tPiAwMDowMDoxOS4wNTAKUG9kaWEgZmF6ZXIgcHJvcGFnYW5kYSBkZSBjaWdhcnJvIGVtCnR1ZG8gcXVhbnRvIMOpIGx1Z2FyLgoKMDA6MDA6MTkuMDUwIC0tPiAwMDowMDoyMi4xMjAKSm9ybmFsLCByZXZpc3RhLCB0ZWxldmlzw6NvLCByw6FkaW8sCmV0Yy4KCjAwOjAwOjIyLjEyMCAtLT4gMDA6MDA6MjMuODYwClByYSBtaW0sIGZ1bWFyIGVyYSB1bS4uLgoKMDA6MDA6MjMuODYwIC0tPiAwMDowMDoyNS40NDAKTmFxdWVsYSDDqXBvY2EsIGVyYSB1bS4uLiBlcmEgbyBxdcOqPwoKMDA6MDA6MjUuNDQwIC0tPiAwMDowMDoyOC40NzAKVW1hIGZ1bWHDp2EgcXVlIGEgZ2VudGUgc29sdGF2YSwKCjAwOjAwOjI4LjQ3MCAtLT4gMDA6MDA6MjkuNTAwCmUgdGluaGEgdW1hIGNvaXNhIGRlLi4uCgowMDowMDoyOS41MDAgLS0+IDAwOjAwOjMxLjM1MApPIGNpZ2Fycm8gZXJhIG1laW8gdGVhdHJhbCwgbsOpPwoKMDA6MDA6MzEuMzUwIC0tPiAwMDowMDozMy42NzAKRWxlIGNyaWEgdW1hIG51dmVtIGRlIGZ1bWHDp2EgZW0Kdm9sdGEuCgowMDowMDozMy42NzAgLS0+IDAwOjAwOjM2LjA1MApFdSBjb21lY2VpIGEgZnVtYXIgY29tIGEgbWVzbWEKaWdub3LDom5jaWEKCjAwOjAwOjM2LjA1MCAtLT4gMDA6MDA6MzguNjUwCmRvcyBxdWUgZnVtYW0gaG9qZSBvIGNpZ2Fycm8KZWxldHLDtG5pY28uCgowMDowMDozOC42NTAgLS0+IDAwOjAwOjQwLjA1MArigJxBaCwgw6kgdW1hIGZ1bWFjaW5oYS7igJ0KCjAwOjAwOjQwLjA1MCAtLT4gMDA6MDA6NDEuNjAwCk7Do28sIHRlbSBuaWNvdGluYS4KCjAwOjAwOjQxLjYwMCAtLT4gMDA6MDA6NDQuMTQwCk5pY290aW5hIMOpIGEgZHJvZ2EgcXVlIG1haXMgdmljaWEuCgowMDowMDo0NC4xNDAgLS0+IDAwOjAwOjQ3LjI2MApBIGdlbnRlIGZpY2EgZGVwZW5kZW50ZSBlIGRlcG9pcyBuw6NvCmNvbnNlZ3VlIGxhcmdhci4KCjAwOjAwOjQ3LjI2MCAtLT4gMDA6MDA6NDkuNDUwCkV1IHNlbXByZSBxdWlzIGxhcmdhciBkZSBmdW1hciwKCjAwOjAwOjQ5LjQ1MCAtLT4gMDA6MDA6NTIuNjkwCm1hcyBldSBmdW1laSBkb3MgMTcgYW9zIDM2IGFub3MsCgowMDowMDo1Mi42OTAgLS0+IDAwOjAwOjUzLjc4MApxdWUgZXUgZmlxdWVpIG5lc3NhIGNvbnZlcnNhLgoKMDA6MDA6NTMuNzgwIC0tPiAwMDowMDo1NS41NzAK4oCcTsOjbywgZXUgdm91IHBhcmFyLCBtYXMgYWdvcmEgbsOjbwpkw6EuCgowMDowMDo1NS41NzAgLS0+IDAwOjAwOjU4LjEzMApUw7QgY29tIHByb2JsZW1hLCB0ZW5obyBleGFtZSBuYQpmYWN1bGRhZGUsCgowMDowMDo1OC4xMzAgLS0+IDAwOjAwOjU5LjI0MApicmlndWVpIGNvbSBhIG5hbW9yYWRhLuKAnQoKMDA6MDA6NTkuMjQwIC0tPiAwMDowMTowMi41MjAKQ2FkYSBob3JhIGEgZ2VudGUgZW5jb250cmEgdW1hCmRlc2N1bHBhIHByYSBuw6NvIHBhcmFyLgoKMDA6MDE6MDIuNTIwIC0tPiAwMDowMTowNC4zMjAKUG9ycXVlIMOpIGRlcGVuZMOqbmNpYSBkZSBkcm9nYSwgbsOpPwoKMDA6MDE6MDQuMzIwIC0tPiAwMDowMTowNy43MjAKUXVhbmRvIGV1IHBhcmVpIGRlIGZ1bWFyLCBkb2lzIGRpYXMKZGVwb2lzLi4uCgowMDowMTowNy43MjAgLS0+IDAwOjAxOjExLjM2MApFdSBwYXJlaSBkZSBmdW1hciwgZXJhIHVtIGZlcmlhZG8gZG8KZGlhIDE1IGRlIG5vdmVtYnJvLgoKMDA6MDE6MTEuMzYwIC0tPiAwMDowMToxNC40ODAKRG9pcyBkaWFzIGRlcG9pcywgbm8gZGlhIDE3LCBldQphY29yZGVpIGRlIG1hbmjDoywKCjAwOjAxOjE0LjQ4MCAtLT4gMDA6MDE6MTYuMjEwCmZhbGVpOiDigJxOb3NzYSwgcXVlIGRpZmVyZW7Dp2Eh4oCdCgowMDowMToxNi4yMTAgLS0+IDAwOjAxOjE5LjQ1MApFdSB0YXZhIGRpc3Bvc3RvLCBzYWJlPyBOw6NvIHRhdmEKY2Fuc2Fkby4KCjAwOjAxOjE5LjQ1MCAtLT4gMDA6MDE6MjIuMTIwCk5vIHRlcmNlaXJvIGRpYSwgbWVzbWEgY29pc2EuCgowMDowMToyMi4xMjAgLS0+IDAwOjAxOjI0Ljk3MApGYWxlaTog4oCcTsOjby4uLuKAnSBFdSBkZXNwZXJ0ZWksCgowMDowMToyNC45NzAgLS0+IDAwOjAxOjI2Ljg1MApwYXJlY2lhIHVtYSBwZXNzb2Egbm92YS4KCjAwOjAxOjI2Ljg1MCAtLT4gMDA6MDE6MjguNzgwCkZhbGVpOiDigJxOw6NvLCBhY29udGVjZXUgYWxndW1hIGNvaXNhCmFxdWkuCgowMDowMToyOC43ODAgLS0+IDAwOjAxOjMwLjI0MApPIGNpZ2Fycm8gZGV2aWEgZXN0YXIgaW50ZXJmZXJpbmRvCmNvbSBvIG1ldSBzb25vLAoKMDA6MDE6MzAuMjQwIC0tPiAwMDowMTozMi4xNTAKcG9ycXVlIGV1IGFjb3JkZWkgcmVwb3VzYWRvLuKAnQoKMDA6MDE6MzIuMTUwIC0tPiAwMDowMTozNC4zMDAKQ29tby4uLiBuw6NvIGNvbmhlY2lhIGVzc2Egc2Vuc2HDp8Ojby4KCjAwOjAxOjM0LjMwMCAtLT4gMDA6MDE6MzUuNzAwCkUgYXNzaW0gZm9pLgoKMDA6MDE6MzUuNzAwIC0tPiAwMDowMTozNy40NjAKT3MgcHJpbWVpcm9zIGRpYXMuLi4KCjAwOjAxOjM3LjQ2MCAtLT4gMDA6MDE6NDAuMzcwClF1ZXIgZGl6ZXI6IOKAnEFoLCBldSB2b3UgcGFyYXIgZGUKZnVtYXIuIEV1IHZvdSBzZW50aXIgcXVlIGRpZmVyZW7Dp2E/4oCdCgowMDowMTo0MC4zNzAgLS0+IDAwOjAxOjQzLjc2MApPbGhhLCBqw6Egbm9zIHByaW1laXJvcyBkaWFzIHZvY8OqCnBlcmNlYmUgYSBkaWZlcmVuw6dhLgoKMDA6MDE6NDMuNzYwIC0tPiAwMDowMTo0NS45MDAKQ29tIGR1YXMgYSB0csOqcyBzZW1hbmFzLAoKMDA6MDE6NDUuOTAwIC0tPiAwMDowMTo0OC42NTAKYXF1ZWxlIHF1YWRybyBkZSBicm9ucXVpdGUgYWd1ZGEgcXVlCm8gY2lnYXJybyBkw6EsCgowMDowMTo0OC42NTAgLS0+IDAwOjAxOjUwLjAyMApxdWUgZmF6IHRvc3NpciwKCjAwOjAxOjUwLjAyMCAtLT4gMDA6MDE6NTIuMDIwCnF1ZSBmYXogdm9jw6ogcMO0ciBhIGzDrW5ndWEgZGUgZm9yYQoKMDA6MDE6NTIuMDIwIC0tPiAwMDowMTo1NC40NzAKcXVhbmRvIHZvY8OqIHNvYmUgZG9pcyBsYW5jZXMgZGUKZXNjYWRhLAoKMDA6MDE6NTQuNDcwIC0tPiAwMDowMTo1NS4zNDAKbWVsaG9yb3UuCgowMDowMTo1NS4zNDAgLS0+IDAwOjAxOjU3LjEwMApPIGbDtGxlZ28gasOhIGZpY291IG91dHJvLgoKMDA6MDE6NTcuMTAwIC0tPiAwMDowMTo1OS41NDAKRSByYXBpZGFtZW50ZSwgZW0gZG9pcyBvdSB0csOqcwptZXNlcywKCjAwOjAxOjU5LjU0MCAtLT4gMDA6MDI6MDIuOTQwCnBhcmVjZSBxdWUgZXUgdm9sdGVpIMOgIHNpdHVhw6fDo28gZGUKYW50ZXMgZGUgdGVyIGZ1bWFkby4KCjAwOjAyOjAyLjk0MCAtLT4gMDA6MDI6MDQuNTcwCk7Do28gc2VudGlhIG1haXMgbmFkYS4KCjAwOjAyOjA0LjU3MCAtLT4gMDA6MDI6MDYuMTgwCk1ldSBmw7RsZWdvIG1lbGhvcm91IG11aXRvLgoKMDA6MDI6MDYuMTgwIC0tPiAwMDowMjowOS43NzAKRXUgZXJhIGNhcGF6IGRlIGZhemVyIGNvaXNhcyBxdWUgZXUKbsOjbyBjb25zZWd1aWEgZmF6ZXIgYW50ZXMuCgowMDowMjowOS43NzAgLS0+IDAwOjAyOjExLjM0MApJc3NvIGFjb250ZWNlIGNvbSB0b2RvIG11bmRvLgoKMDA6MDI6MTEuMzQwIC0tPiAwMDowMjoxMy42NzAKQXMgcGVzc29hcyBkaXplbTog4oCcQWgsIG8gcGFsYWRhcgp2b2x0b3UsCgowMDowMjoxMy42NzAgLS0+IDAwOjAyOjE4LjI4MApldSB0w7Qgc2VudGluZG8gdW0gb2xmYXRvIG1haXMuLi4KbWFpcyBhY3VyYWRvIGRvIHF1ZSBhbnRlcy7igJ0KCjAwOjAyOjE4LjI4MCAtLT4gMDA6MDI6MjEuMDUwCkNsYXJvLCBpc3NvIHR1ZG8gw6kgaW1wb3J0YW50ZSwKZXZpZGVudGUuCgowMDowMjoyMS4wNTAgLS0+IDAwOjAyOjIzLjk2MApDb21lw6dhIGEgc2VudGlyIG8gZ29zdG8gZG9zCmFsaW1lbnRvcwoKMDA6MDI6MjMuOTYwIC0tPiAwMDowMjoyNy40NjAKc2VtIGEuLi4gYS4uLiBhIGZ1bWHDp2EgZG8gY2lnYXJyby4KCjAwOjAyOjI3LjQ2MCAtLT4gMDA6MDI6MjguMzUwCklzc28gbWVsaG9yYSBtdWl0by4KCjAwOjAyOjI4LjM1MCAtLT4gMDA6MDI6MzIuMTUwCk1hcyBhIGRpZmVyZW7Dp2EgbWFpb3IgZXN0w6EgbmEKcmVzcGlyYcOnw6NvLgoKMDA6MDI6MzIuMTUwIC0tPiAwMDowMjozNC4zNjAKTyBwdWxtw6NvIHBhcmVjZSBxdWUgdm9sdG91IGFvCm5vcm1hbC4KCjAwOjAyOjM0LjM2MCAtLT4gMDA6MDI6MzUuMjAwClBhcmVjZSBxdWUgdm9sdG91Li4uCgo="></video></div>
+<div class="legenda" lang="pt-BR"></div>
+<div aria-live="polite">
+<section hidden>
+<a href="vendas.html">QUERO CONHECER O ABSTNEX →</a>
+</section>
+</div>
+</main>
+<script>
+const video = document.querySelector('video');
+const faixa = video.querySelector('track').track;
+const legenda = document.querySelector('.legenda');
+function atualizarLegenda() {
+  legenda.textContent = faixa.mode === 'hidden'
+    ? Array.from(faixa.activeCues || [], cue => cue.text).join(' ').replace(/\s+/g, ' ')
+    : '';
+}
+faixa.mode = 'hidden';
+faixa.addEventListener('cuechange', atualizarLegenda);
+video.textTracks.addEventListener('change', atualizarLegenda);
+function telaCheia(ativa) {
+  faixa.mode = ativa ? 'showing' : 'hidden';
+  atualizarLegenda();
+}
+document.addEventListener('fullscreenchange', () => telaCheia(document.fullscreenElement === video));
+video.addEventListener('webkitbeginfullscreen', () => telaCheia(true));
+video.addEventListener('webkitendfullscreen', () => telaCheia(false));
+const convite = document.querySelector('section');
+function revelarConvite() {
+  if (video.duration > 0 && video.currentTime >= video.duration * 0.75) {
+    convite.hidden = false;
+    video.removeEventListener('timeupdate', revelarConvite);
+  }
+}
+video.addEventListener('timeupdate', revelarConvite);
+video.addEventListener('ended', () => { convite.hidden = false; });
+</script>
+</body></html>

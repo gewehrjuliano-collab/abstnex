@@ -1,0 +1,1 @@
+Imagens do Abstnex usadas na prévia privada.\n

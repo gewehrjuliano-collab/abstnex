@@ -5,7 +5,7 @@ const dateBR = () => new Date(Date.now()-10800000).toISOString().slice(0,10);
 const response = (body, status=200, type='text/plain') => new Response(body,{status,headers:{
   'Content-Type':type+'; charset=utf-8','Cache-Control':'private, no-store',
   'X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY',
-  'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'none'"
+  'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'"
 }});
 function track(page) {
   if (navigator.webdriver || window.top!==window.self) return;
@@ -60,7 +60,7 @@ function dashboard(rows,days){
   const kits=[1,3,5,12], clicks=kits.reduce((a,k)=>a+sum('kit'+k),0);
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abstnex | Funil</title>
 <style>*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:24px 4%;background:#f3f6f3;color:#123a2b;font:15px/1.5 system-ui}header{letter-spacing:3px;font-weight:bold}h1{margin:6px 0}h2{font-size:19px;margin:0 0 12px}a{display:inline-block;padding:8px 14px;color:#153e32;text-decoration:none;border-radius:20px}a.active{background:#114934;color:white}section{background:white;border:1px solid #dfe9e2;padding:20px;border-radius:18px;margin:16px 0;overflow:auto}.hero{background:#103b2c;color:white;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}.hero b{display:block;font-size:32px;color:#acfac9}article div{display:flex;justify-content:space-between;gap:8px}b{white-space:nowrap}meter{display:block;width:100%;height:16px;margin:3px 0 10px}meter::-webkit-meter-optimum-value{background:#239767}table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap}td,th{padding:7px;border-bottom:1px solid #eee}small{color:#52685f}</style>
-<header>ABSTNEX</header><h1>Visão do funil</h1>
+<form method="post" action="/painel" style="float:right"><button name="sair" style="padding:7px 15px;cursor:pointer">Sair</button></form><header>ABSTNEX</header><h1>Visão do funil</h1>
 ${[1,7,30,90].map(n=>'<a class="'+(n===days?'active':'')+'" href="?dias='+n+'">'+(n===1?'Hoje':n+' dias')+'</a>').join('')}
 <section class="hero"><div>Visitas à VSL<b>${sum('vsl')}</b></div><div>Avanço para vendas<b>${rate(sum('advance'),sum('vsl'))}</b></div><div>Visitas a vendas<b>${sum('sales')}</b></div><div>Cliques nos kits<b>${clicks}</b></div></section>
 ${rows.length?'':'Aguardando as primeiras visitas.'}
@@ -92,12 +92,28 @@ export default {async fetch(req,env){
   }
   if(path==='/painel'||path==='/painel/'){
     if(u.hostname!==host||!env.PAINEL_SENHA)return response('Painel aguardando configuração privada.',503);
-    const auth=req.headers.get('Authorization')||'';
-    const expected='Basic '+btoa(String.fromCharCode(...new TextEncoder().encode('admin:'+env.PAINEL_SENHA)));
-    const hash=x=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));
-    if(!crypto.subtle.timingSafeEqual(await hash(auth),await hash(expected))){
-      const r=response('Acesso restrito',401);r.headers.set('WWW-Authenticate','Basic realm="Abstnex", charset="UTF-8"');return r;
+    const name='__Host-abstnex';
+    const login=(error='')=>response(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entrar | Abstnex</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#103b2c;color:#163e31;font:16px/1.5 system-ui;display:grid;min-height:100dvh;place-items:center;padding:18px}main{background:#f9fcfa;border-radius:22px;padding:clamp(22px,6vw,38px);width:min(100%,410px)}b{letter-spacing:4px;font-size:13px;color:#24754a}h1{margin:8px 0 24px;font-size:27px}input,button{display:block;width:100%;padding:14px;border:1px solid #9fb6a9;border-radius:10px;font:inherit;margin:6px 0 16px}button{background:#12613e;color:white;font-weight:700;cursor:pointer}p{color:#a12920}small{color:#496455}</style>
+<main><b>ABSTNEX</b><h1>Painel de visitas</h1><form method="post" action="/painel"><label>Senha do painel<input type="password" name="senha" autocomplete="current-password" required maxlength="512"></label>${error?'<p role="alert">'+error+'</p>':''}<button>Entrar</button></form><small>Use a senha cadastrada no Cloudflare para este painel.</small></main></html>`,error?401:200,'text/html');
+    const enc=new TextEncoder();
+    const redirect=(value,age)=>{const r=response(null,303);r.headers.set('Location','/painel');r.headers.set('Set-Cookie',name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age);return r};
+    const sign=async stamp=>{
+      const key=await crypto.subtle.importKey('raw',enc.encode(env.PAINEL_SENHA),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+      return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC',key,enc.encode('abstnex/painel/'+stamp)))));
+    };
+    if(req.method==='POST'){
+      if(req.headers.get('Origin')!==u.origin || !req.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded') || Number(req.headers.get('Content-Length'))>8192)return response('Solicitação inválida',403);
+      const form=new URLSearchParams(await req.text());
+      if(form.has('sair'))return redirect('',0);
+      const hash=x=>crypto.subtle.digest('SHA-256',enc.encode(x));
+      if(!crypto.subtle.timingSafeEqual(await hash(form.get('senha')||''),await hash(env.PAINEL_SENHA)))return login('Senha incorreta. Confira as letras maiúsculas e os espaços.');
+      const stamp=String(Date.now()+28800000);
+      return redirect(stamp+'.'+await sign(stamp),28800);
     }
+    const cookie=(req.headers.get('Cookie')||'').split(/;\s*/).find(c=>c.startsWith(name+'='))?.slice(name.length+1)||'';
+    const [stamp,sig]=cookie.split('.');
+    if(!/^\d{13}$/.test(stamp)||Number(stamp)<=Date.now()||sig!==await sign(stamp))return login();
     const days=[1,7,30,90].find(n=>n===Number(u.searchParams.get('dias')))||7;
     await database(env.VISITAS);
     const {results}=await env.VISITAS.prepare("SELECT * FROM diario WHERE day>=date(?,?) ORDER BY day DESC").bind(dateBR(),'-'+(days-1)+' days').all();

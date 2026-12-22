@@ -7,7 +7,8 @@ const response = (body, status=200, type='text/plain') => new Response(body,{sta
   'X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY',
   'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'"
 }});
-function track(page) {
+// Keep browser code as text so the Worker bundler cannot inject runtime helpers.
+const tracker = String.raw`function track(page) {
   if (navigator.webdriver || window.top!==window.self) return;
   let s={}, key='abstnex-funil-v1';
   function send(event, repeat=false) {
@@ -17,7 +18,7 @@ function track(page) {
     const hit=repeat||!s[event];
     s.time=now;s[event]=1;
     try {sessionStorage.setItem(key,JSON.stringify(s))} catch {}
-    if(hit) fetch('/_visita',{method:'POST',body:event,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+    if(hit) fetch('/_visita',{method:'POST',body:event,keepalive:true,credentials:'omit',referrerPolicy:'origin'}).catch(()=>{});
   }
   function open(){
     if(document.visibilityState!=='visible') return;
@@ -52,7 +53,7 @@ function track(page) {
     if(popup)send('popup',true);
   }
   for(const name of ['click','auxclick'])document.addEventListener(name,click,true);
-}
+}`;
 function dashboard(rows,days){
   const sum=k=>rows.reduce((a,b)=>a+Number(b[k]||0),0);
   const rate=(x,y)=>y?(100*x/y).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';
@@ -122,5 +123,5 @@ export default {async fetch(req,env){
   const page=['/','/index.html','/index'].includes(path)?'vsl':['/vendas','/vendas.html','/vendas/'].includes(path)?'sales':null;
   const res=await env.ASSETS.fetch(req);
   if(!page||req.method!=='GET'||u.hostname!==host||res.status!==200||!res.headers.get('content-type')?.includes('text/html'))return res;
-  return new HTMLRewriter().on('body',{element(el){el.append('<script>('+track.toString()+')("'+page+'")</script>',{html:true})}}).transform(res);
+  return new HTMLRewriter().on('body',{element(el){el.append('<script>('+tracker+')("'+page+'")</script>',{html:true})}}).transform(res);
 }};
